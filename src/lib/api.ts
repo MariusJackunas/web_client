@@ -42,6 +42,12 @@ export class ApiClient {
         this.baseUrl = config.apiBaseUrl;
     }
 
+    async getOrganizations() {
+        const res = await fetch(`${this.baseUrl}/public/organizations`);
+        if (!res.ok) throw new Error('Failed to fetch organizations');
+        return res.json();
+    }
+
     async getOrganization(slug: string) {
         const res = await fetch(`${this.baseUrl}/public/organizations/${slug}`);
         if (!res.ok) throw new Error('Organization not found');

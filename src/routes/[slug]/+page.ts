@@ -13,8 +13,8 @@ export const load: PageLoad = async ({ params }) => {
         
         return {
             organization,
-            services: servicesData.services || [],
-            members: membersData.members || []
+            services: servicesData || [],
+            members: membersData || []
         };
     } catch (e) {
         throw error(404, 'Salonas nerastas');
